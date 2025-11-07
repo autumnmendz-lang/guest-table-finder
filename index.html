@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guest Table Finder</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f7f7f7;
+		text-align: center; 
+    }
+    .container {
+        max-width: 450px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+		text-align: center; 
+    }
+    input {
+        width: 100%;
+        padding: 12px;
+        font-size: 18px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+		text-align: center; 
+    }
+    #results {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+		text-align: center; 
+    }
+    #suggestions {
+        margin-top: 10px;
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        max-height: 200px;
+        overflow-y: auto;
+        display: none;
+		text-align: center; 
+    }
+    .suggestion-item {
+        padding: 10px;
+        cursor: pointer;
+		text-align: center; 
+    }
+    .suggestion-item:hover {
+        background: #eee;
+		text-align: center; 
+    }
+    img {
+        width: 100%;
+        margin-top: 20px;
+        border-radius: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Find Your Table</h2>
+    <input type="text" id="searchInput" placeholder="Search your name..." onkeyup="searchGuest()" autocomplete="off">
+
+    <div id="suggestions"></div>
+    <div id="results"></div>
+
+    <img src="seatplan.jpg" alt="Seat Plan">
+</div>
+
+<script>
+    // ✅ SAMPLE GUEST LIST — replace with your real list
+    const guests = [
+        { name: "John Doe", table: 5 },
+        { name: "Maria Cruz", table: 7 },
+        { name: "Carl Santos", table: 2 },
+        { name: "Jenny Lopez", table: 4 },
+        { name: "Mark Dizon", table: 1 }
+    ];
+
+    function searchGuest() {
+        const input = document.getElementById("searchInput").value.toLowerCase();
+        const resultsDiv = document.getElementById("results");
+        const suggestionsDiv = document.getElementById("suggestions");
+
+        resultsDiv.innerHTML = "";
+        suggestionsDiv.innerHTML = "";
+
+        if (input.length === 0) {
+            suggestionsDiv.style.display = "none";
+            return;
+        }
+
+        // ✅ Search by partial match, first name, last name, case-insensitive
+        const matches = guests.filter(g =>
+            g.name.toLowerCase().includes(input)
+        );
+
+        // ✅ Show suggestions
+        if (matches.length > 0) {
+            suggestionsDiv.style.display = "block";
+
+            matches.forEach(g => {
+                const item = document.createElement("div");
+                item.classList.add("suggestion-item");
+                item.textContent = g.name;
+                item.onclick = () => {
+                    document.getElementById("searchInput").value = g.name;
+                    suggestionsDiv.style.display = "none";
+                    resultsDiv.innerHTML = g.name + " → Table " + g.table;
+                };
+                suggestionsDiv.appendChild(item);
+            });
+        } else {
+            suggestionsDiv.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
